@@ -2,7 +2,7 @@
 # WICHTIG: Ersetze BENUTZERNAME durch den GitHub-Benutzernamen, unter dem das Repository liegt.
 backend:
   name: github
-  repo: DexouxArt/dexoux
+  repo: dexoux/dexoux
   branch: main
 
 media_folder: images/uploads
