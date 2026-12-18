@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750"><defs><filter id="w" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="8"/><feDisplacementMap in="SourceGraphic" scale="14"/><feGaussianBlur stdDeviation="1.6"/></filter>
+<filter id="p"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.06"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="over"/></filter></defs><rect width="600" height="750" fill="#fffaf2"/><g filter="url(#w)">
+  <rect x="-30" y="-30" width="660" height="810" fill="#fbf0dc"/>
+  <circle cx="230" cy="250" r="110" fill="#ffd36b" opacity=".3"/>
+  <rect x="160" y="320" width="140" height="300" rx="12" fill="#e9b04a"/>
+  <rect x="320" y="400" width="130" height="220" rx="12" fill="#f2c46a"/>
+  <rect x="268" y="320" width="32" height="300" rx="12" fill="#c98f2c" opacity=".6"/>
+  <rect x="226" y="268" width="8" height="54" fill="#3a2e2a"/>
+  <path d="M230 190 C254 230 258 250 244 266 C236 274 224 274 216 266 C202 250 206 230 230 190Z" fill="#ffb43a"/>
+  <rect x="381" y="360" width="8" height="42" fill="#3a2e2a"/>
+  <ellipse cx="310" cy="640" rx="220" ry="24" fill="#c8a66b" opacity=".45"/></g><rect width="600" height="750" fill="#fffaf2" opacity="0" filter="url(#p)"/></svg>

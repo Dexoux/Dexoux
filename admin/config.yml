@@ -1,0 +1,89 @@
+# Verwaltungsbereich für die Dexoux-Website (Sveltia CMS)
+# WICHTIG: Ersetze BENUTZERNAME durch den GitHub-Benutzernamen, unter dem das Repository liegt.
+backend:
+  name: github
+  repo: BENUTZERNAME/dexoux
+  branch: main
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: galerie
+    label: Galerie
+    format: json
+    files:
+      - name: werke
+        label: Werke in der Galerie
+        file: content/galerie.json
+        fields:
+          - name: werke
+            label: Werke
+            label_singular: Werk
+            widget: list
+            summary: "{{fields.titel}} ({{fields.kategorie}})"
+            hint: "Reihenfolge per Ziehen ändern. Das oberste Werk steht in der Galerie zuerst."
+            fields:
+              - {name: titel, label: Titel, widget: string}
+              - {name: bild, label: Bild, widget: image, hint: "Ein Foto des Werks (JPG oder PNG)."}
+              - name: kategorie
+                label: Kategorie
+                widget: select
+                options: ["Aquarell", "Ton & Fimo", "Kerzen", "Skizzen", "Sonstiges"]
+                default: Aquarell
+              - {name: technik, label: "Technik / Material", widget: string, required: false, hint: "z.B. Aquarell auf Papier, Fimo bemalt, Sojawachs"}
+              - {name: jahr, label: Jahr, widget: string, required: false}
+              - {name: beschreibung, label: Beschreibung, widget: text, required: false}
+
+  - name: shop
+    label: Shop
+    format: json
+    files:
+      - name: produkte
+        label: Produkte im Shop
+        file: content/shop.json
+        fields:
+          - name: produkte
+            label: Produkte
+            label_singular: Produkt
+            widget: list
+            summary: "{{fields.name}} – {{fields.preis}} ({{fields.status}})"
+            fields:
+              - {name: name, label: Name, widget: string}
+              - {name: bild, label: Bild, widget: image}
+              - name: kategorie
+                label: Kategorie
+                widget: select
+                options: ["Aquarell", "Druck", "Ton & Fimo", "Kerzen", "Sonstiges"]
+                default: Aquarell
+              - {name: preis, label: "Preis (nur Zahl, z.B. 45)", widget: number, value_type: float, min: 0, required: false}
+              - {name: masse, label: "Grösse / Menge", widget: string, required: false, hint: "z.B. A4, ca. 10 cm, 2 Stück"}
+              - {name: beschreibung, label: Beschreibung, widget: text, required: false}
+              - name: status
+                label: Status
+                widget: select
+                default: verfuegbar
+                options:
+                  - {label: "Verfügbar", value: verfuegbar}
+                  - {label: "Auf Bestellung", value: auf_bestellung}
+                  - {label: "Reserviert", value: reserviert}
+                  - {label: "Verkauft", value: verkauft}
+              - {name: sichtbar, label: "Im Shop anzeigen", widget: boolean, default: true}
+
+  - name: einstellungen
+    label: Einstellungen
+    format: json
+    files:
+      - name: allgemein
+        label: Texte & Kontakt
+        file: content/einstellungen.json
+        fields:
+          - {name: name, label: "Name / Künstlername", widget: string}
+          - {name: seitentitel, label: "Titel im Browser-Tab", widget: string, required: false}
+          - {name: untertitel, label: "Satz unter dem Namen", widget: string, required: false}
+          - {name: ueber_mich, label: "Über mich", widget: text, required: false, hint: "Leere Zeile = neuer Absatz."}
+          - {name: bild_ueber, label: "Foto für „Über mich“", widget: image, required: false}
+          - {name: email, label: "E-Mail für Anfragen", widget: string, required: false}
+          - {name: instagram, label: "Instagram-Name (ohne @)", widget: string, required: false}
+          - {name: standort, label: "Ort (optional)", widget: string, required: false}
+          - {name: waehrung, label: Währung, widget: string, default: CHF}

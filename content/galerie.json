@@ -1,0 +1,60 @@
+{
+  "werke": [
+    {
+      "titel": "Abend in den Bergen",
+      "bild": "images/beispiel/aquarell-berge.svg",
+      "kategorie": "Aquarell",
+      "technik": "Aquarell auf Papier",
+      "jahr": "2026",
+      "beschreibung": "Beispiel – ersetze dieses Werk durch ein eigenes."
+    },
+    {
+      "titel": "Mohn",
+      "bild": "images/beispiel/aquarell-mohn.svg",
+      "kategorie": "Aquarell",
+      "technik": "Aquarell auf Papier",
+      "jahr": "2026",
+      "beschreibung": ""
+    },
+    {
+      "titel": "Kleiner Pilz",
+      "bild": "images/beispiel/figur-pilz.svg",
+      "kategorie": "Ton & Fimo",
+      "technik": "Fimo, bemalt",
+      "jahr": "2026",
+      "beschreibung": ""
+    },
+    {
+      "titel": "Mondnacht",
+      "bild": "images/beispiel/aquarell-nacht.svg",
+      "kategorie": "Aquarell",
+      "technik": "Aquarell auf Papier",
+      "jahr": "2025",
+      "beschreibung": ""
+    },
+    {
+      "titel": "Lavendelkerze",
+      "bild": "images/beispiel/kerze-lavendel.svg",
+      "kategorie": "Kerzen",
+      "technik": "Sojawachs",
+      "jahr": "2026",
+      "beschreibung": ""
+    },
+    {
+      "titel": "Blaue Katze",
+      "bild": "images/beispiel/figur-katze.svg",
+      "kategorie": "Ton & Fimo",
+      "technik": "Ton, glasiert",
+      "jahr": "2025",
+      "beschreibung": ""
+    },
+    {
+      "titel": "Am Meer",
+      "bild": "images/beispiel/aquarell-meer.svg",
+      "kategorie": "Aquarell",
+      "technik": "Aquarell auf Papier",
+      "jahr": "2025",
+      "beschreibung": ""
+    }
+  ]
+}

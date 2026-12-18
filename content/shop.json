@@ -1,0 +1,44 @@
+{
+  "produkte": [
+    {
+      "name": "Mondnacht (Original)",
+      "bild": "images/beispiel/aquarell-nacht.svg",
+      "kategorie": "Aquarell",
+      "masse": "A4",
+      "preis": 120,
+      "beschreibung": "Original-Aquarell, ungerahmt.",
+      "status": "verfuegbar",
+      "sichtbar": true
+    },
+    {
+      "name": "Honigkerzen-Set",
+      "bild": "images/beispiel/kerze-honig.svg",
+      "kategorie": "Kerzen",
+      "masse": "2 Stück",
+      "preis": 28,
+      "beschreibung": "Zwei Kerzen in warmem Honiggelb.",
+      "status": "verfuegbar",
+      "sichtbar": true
+    },
+    {
+      "name": "Kleiner Pilz",
+      "bild": "images/beispiel/figur-pilz.svg",
+      "kategorie": "Ton & Fimo",
+      "masse": "ca. 8 cm",
+      "preis": 35,
+      "beschreibung": "Handgeformt aus Fimo, bemalt.",
+      "status": "auf_bestellung",
+      "sichtbar": true
+    },
+    {
+      "name": "Blaue Katze",
+      "bild": "images/beispiel/figur-katze.svg",
+      "kategorie": "Ton & Fimo",
+      "masse": "ca. 12 cm",
+      "preis": 48,
+      "beschreibung": "Aus Ton, glasiert.",
+      "status": "verkauft",
+      "sichtbar": true
+    }
+  ]
+}
