@@ -41,15 +41,18 @@
     String(S.ueber_mich || '').split(/\n\s*\n/).filter(x => x.trim()).forEach(par => {
       const p = document.createElement('p'); p.textContent = par.trim(); t.appendChild(p);
     });
-    $('u-pic').innerHTML = S.bild_ueber ? `<img src="${esc(src(S.bild_ueber))}" alt="${esc(name)}">` : '';
+    // Mit Foto: Foto im Bogenfenster mit Kätzchen. Ohne Foto: gezeichnete Szene.
+    $('u-pic').innerHTML = S.bild_ueber ? `<div class="arch"><div class="ph"><img src="${esc(src(S.bild_ueber))}" alt="${esc(name)}"></div></div>
+      <svg class="sitter" viewBox="0 0 120 130" aria-hidden="true"><use href="#kitty"/></svg>` : '';
     $('u-pic').hidden = !S.bild_ueber;
-    $('u-pic').parentElement.classList.toggle('solo', !S.bild_ueber);
+    $('u-scene').style.display = S.bild_ueber ? 'none' : '';
 
     const k = [];
-    if (S.email) k.push(`<a href="mailto:${esc(S.email)}"><small>E-Mail</small>${esc(S.email)}</a>`);
+    const ico = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+    if (S.email) k.push(`<a href="mailto:${esc(S.email)}">${ico('heart')}<span><small>E-Mail</small>${esc(S.email)}</span></a>`);
     const ig = handle(S.instagram);
-    if (ig) k.push(`<a href="https://www.instagram.com/${encodeURIComponent(ig)}/" target="_blank" rel="noopener"><small>Instagram</small>@${esc(ig)}</a>`);
-    if (S.standort) k.push(`<a><small>Atelier</small>${esc(S.standort)}</a>`);
+    if (ig) k.push(`<a href="https://www.instagram.com/${encodeURIComponent(ig)}/" target="_blank" rel="noopener">${ico('sparkle')}<span><small>Instagram</small>@${esc(ig)}</span></a>`);
+    if (S.standort) k.push(`<a>${ico('paw')}<span><small>Atelier</small>${esc(S.standort)}</span></a>`);
     $('k-list').innerHTML = k.join('') || '<p class="sub">Kontaktdaten folgen bald.</p>';
   }
 
@@ -57,15 +60,16 @@
   function gallery() {
     const cats = ['Alle', ...new Set(werke.map(w => w.kategorie).filter(Boolean))];
     $('filter').innerHTML = cats.length > 2 ? cats.map(c =>
-      `<button type="button" data-c="${esc(c)}" aria-pressed="${c === cur}">${esc(c)}</button>`).join('') : '';
+      `<button type="button" data-c="${esc(c)}" aria-pressed="${c === cur}">${c === cur ? '<svg aria-hidden="true"><use href="#paw"/></svg>' : ''}${esc(c)}</button>`).join('') : '';
     shown = werke.filter(w => cur === 'Alle' || w.kategorie === cur);
     $('werke').innerHTML = shown.length ? shown.map((w, i) => `
       <figure>
         <button type="button" data-i="${i}" aria-label="${esc(w.titel || 'Werk')} gross ansehen">
           <img loading="lazy" src="${esc(src(w.bild))}" alt="${esc(w.titel || '')}">
+          <svg class="spark" aria-hidden="true"><use href="#sparkle"/></svg>
         </button>
         <figcaption>${esc(w.titel || '')}<span>${esc([w.kategorie, w.jahr].filter(Boolean).join(' · '))}</span></figcaption>
-      </figure>`).join('') : '<p class="empty">Hier erscheinen bald neue Werke.</p>';
+      </figure>`).join('') : '<div class="empty"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#nap"/></svg><p>Hier erscheinen bald neue Werke.</p></div>';
     $('g-note').hidden = !werke.some(w => isSample(w.bild));
   }
 
@@ -83,19 +87,21 @@
   }
 
   // ---------- Shop ----------
-  const statusTag = p => p.status === 'verkauft' ? '<span class="tag sold">Verkauft</span>'
-    : p.status === 'reserviert' ? '<span class="tag">Reserviert</span>'
-    : p.status === 'auf_bestellung' ? '<span class="tag">Auf Bestellung</span>' : '';
+  const heart = '<svg aria-hidden="true"><use href="#heart"/></svg>';
+  const statusTag = p => p.status === 'verkauft' ? `<span class="tag sold">${heart}Verkauft</span>`
+    : p.status === 'reserviert' ? `<span class="tag">${heart}Reserviert</span>`
+    : p.status === 'auf_bestellung' ? '<span class="tag">Auf Bestellung</span>'
+    : '<span class="tag">Verfügbar</span>';
 
   function shop() {
     const list = produkte.filter(p => p.sichtbar !== false);
     $('produkte').innerHTML = list.length ? list.map((p, i) => {
       const sold = p.status === 'verkauft';
       return `<article class="card${sold ? ' is-sold' : ''}">
-        <div class="ph">${p.bild ? `<img loading="lazy" src="${esc(src(p.bild))}" alt="${esc(p.name || '')}">` : ''}${statusTag(p)}</div>
+        <div class="arch"><div class="ph">${p.bild ? `<img loading="lazy" src="${esc(src(p.bild))}" alt="${esc(p.name || '')}">` : ''}</div></div>
         <div class="bd">
+          <div class="top-row"><span class="kat">${esc([p.kategorie, p.masse].filter(Boolean).join(' · '))}</span>${statusTag(p)}</div>
           <h3>${esc(p.name || '')}</h3>
-          <div class="kat">${esc([p.kategorie, p.masse].filter(Boolean).join(' · '))}</div>
           ${p.beschreibung ? `<p class="desc">${esc(p.beschreibung)}</p>` : ''}
           <div class="row">
             <span class="price">${esc(money(p.preis))}</span>
@@ -103,7 +109,7 @@
           </div>
         </div>
       </article>`;
-    }).join('') : '<p class="empty">Gerade ist nichts im Shop – schau bald wieder vorbei.</p>';
+    }).join('') : '<div class="empty"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#nap"/></svg><p>Gerade ist nichts im Shop – schau bald wieder vorbei.</p></div>';
     $('s-note').hidden = !produkte.some(p => isSample(p.bild));
   }
 

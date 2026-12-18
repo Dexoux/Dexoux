@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dexoux</title>
-<meta name="claude:search" content="Künstler-Website mit Galerie und kleinem Shop für Aquarelle, Kerzen und Figuren aus Ton und Fimo. Besucher blättern durch die Werke, öffnen sie gross und schicken per E-Mail oder Instagram eine Anfrage für ein Stück. Verspielter, sanfter Goth-Look in Lila und Pink mit Mond, Sternen, Fledermaus und dunkler Kerze. Ähnlich einem Portfolio oder einer kleinen Online-Galerie.">
+<meta name="claude:search" content="Künstler-Website mit Galerie und kleinem Shop für Aquarelle, Kerzen und Figuren aus Ton und Fimo. Besucher blättern durch die Werke, öffnen sie gross und schicken per E-Mail oder Instagram eine Anfrage für ein Stück. Verspielter, sanfter Goth-Look in Lila und Pink mit Mond, Sternen, Fledermäusen, kleinen schwarzen Kätzchen und einem Hündchen mit Fledermausflügeln. Ähnlich einem Portfolio oder einer kleinen Online-Galerie.">
 <meta name="description" content="Aquarelle, Kerzen und Figuren aus Ton – von Hand gemacht.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,8 +13,113 @@
 </head>
 <body>
 
+<!-- Figuren (werden auf der Seite mehrfach verwendet) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sparkle" viewBox="0 0 20 20"><path d="M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5Z"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 22"><path d="M12 21 C5 15 1 11 1 6.5 A5.5 5.5 0 0 1 12 4 A5.5 5.5 0 0 1 23 6.5 C23 11 19 15 12 21Z"/></symbol>
+    <symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="6" ry="5"/><circle cx="5" cy="9.5" r="2.6"/><circle cx="9.5" cy="5.5" r="2.6"/><circle cx="14.5" cy="5.5" r="2.6"/><circle cx="19" cy="9.5" r="2.6"/></symbol>
+    <symbol id="bat" viewBox="-55 -22 110 40">
+      <path d="M0 0 C-14 -18 -38 -16 -50 -4 C-42 -4 -38 2 -40 8 C-32 2 -24 6 -22 12 C-16 4 -8 6 -6 10Z"/>
+      <path d="M0 0 C14 -18 38 -16 50 -4 C42 -4 38 2 40 8 C32 2 24 6 22 12 C16 4 8 6 6 10Z"/>
+      <ellipse cx="0" cy="4" rx="11" ry="13"/>
+      <path d="M-8 -6 L-6 -16 L-2 -8Z M8 -6 L6 -16 L2 -8Z"/>
+      <circle cx="-4" cy="2" r="2.4" fill="#fff"/><circle cx="4" cy="2" r="2.4" fill="#fff"/>
+      <circle cx="-7" cy="8" r="2" fill="#ff8fc8"/><circle cx="7" cy="8" r="2" fill="#ff8fc8"/>
+    </symbol>
+    <!-- Goth-Kätzchen -->
+    <symbol id="kitty" viewBox="0 0 120 130">
+      <path d="M86 116 C110 116 116 92 104 84 C98 80 93 87 99 90 C105 94 101 106 86 108" fill="none" stroke="#7a62a3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M86 116 C110 116 116 92 104 84 C98 80 93 87 99 90 C105 94 101 106 86 108" fill="none" stroke="#2a1f3a" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="60" cy="100" rx="32" ry="27" fill="#231a30" stroke="#7a62a3" stroke-width="2"/>
+      <path d="M78 80 A32 27 0 0 1 82 119 A30 30 0 0 0 78 80Z" fill="#17101f"/>
+      <ellipse cx="48" cy="123" rx="9" ry="6" fill="#2e2340" stroke="#7a62a3" stroke-width="1.5"/>
+      <ellipse cx="72" cy="123" rx="9" ry="6" fill="#2e2340" stroke="#7a62a3" stroke-width="1.5"/>
+      <path d="M45 121 V125 M51 121 V125 M69 121 V125 M75 121 V125" stroke="#7a62a3" stroke-width="1.2"/>
+      <path d="M26 46 L28 6 L56 30Z" fill="#2a1f3a" stroke="#7a62a3" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M94 46 L92 6 L64 30Z" fill="#2a1f3a" stroke="#7a62a3" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M32 38 L33 16 L48 30Z" fill="#ff8fc8" opacity=".75"/><path d="M88 38 L87 16 L72 30Z" fill="#ff8fc8" opacity=".75"/>
+      <ellipse cx="60" cy="58" rx="38" ry="32" fill="#2a1f3a" stroke="#7a62a3" stroke-width="2"/>
+      <path d="M28 50 A34 30 0 0 1 50 30" stroke="#5c4a78" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="45" cy="60" rx="10" ry="11" fill="#d9b8ff" stroke="#120b19" stroke-width="2"/>
+      <ellipse cx="75" cy="60" rx="10" ry="11" fill="#d9b8ff" stroke="#120b19" stroke-width="2"/>
+      <ellipse cx="46" cy="61" rx="5.5" ry="8.5" fill="#1a1022"/><ellipse cx="74" cy="61" rx="5.5" ry="8.5" fill="#1a1022"/>
+      <circle cx="42" cy="55" r="3.2" fill="#fff"/><circle cx="72" cy="55" r="3.2" fill="#fff"/>
+      <circle cx="48" cy="66" r="1.5" fill="#fff"/><circle cx="78" cy="66" r="1.5" fill="#fff"/>
+      <circle cx="33" cy="73" r="5" fill="#ff8fc8" opacity=".45"/><circle cx="87" cy="73" r="5" fill="#ff8fc8" opacity=".45"/>
+      <path d="M56 70 Q60 67 64 70 L60 74.5Z" fill="#ff8fc8"/>
+      <path d="M53 77 Q56.5 81 60 77 Q63.5 81 67 77" stroke="#c9a3ff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M62.5 78.5 L65.5 78.5 L64 83Z" fill="#fff"/>
+      <path d="M20 66 L35 68 M20 74 L35 72 M100 66 L85 68 M100 74 L85 72" stroke="#7a62a3" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M36 86 Q60 98 84 86" stroke="#b8337a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="44" cy="91" r="1.6" fill="#f3eaff"/><circle cx="76" cy="91" r="1.6" fill="#f3eaff"/>
+      <path d="M60 105 C55 101 53 99 53 96.5 A3.4 3.4 0 0 1 60 95 A3.4 3.4 0 0 1 67 96.5 C67 99 65 101 60 105Z" fill="#ff8fc8" stroke="#fff" stroke-width="1"/>
+      <g transform="translate(84 22) rotate(18)"><path d="M0 0 L-11 -7 L-11 7Z M0 0 L11 -7 L11 7Z" fill="#b8337a"/><circle r="3.5" fill="#ff8fc8"/></g>
+    </symbol>
+    <!-- Hündchen mit Fledermausflügeln -->
+    <symbol id="pup" viewBox="0 0 130 130">
+      <path d="M46 90 C28 66 8 70 2 82 C10 82 13 88 11 95 C18 89 25 92 27 99 C31 93 39 93 46 98Z" fill="#3a1a5e" stroke="#8a76ad" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M84 90 C102 66 122 70 128 82 C120 82 117 88 119 95 C112 89 105 92 103 99 C99 93 91 93 84 98Z" fill="#3a1a5e" stroke="#8a76ad" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M90 98 C104 92 106 78 97 78" fill="none" stroke="#8a76ad" stroke-width="10" stroke-linecap="round"/>
+      <path d="M90 98 C104 92 106 78 97 78" fill="none" stroke="#3b2f45" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="65" cy="102" rx="30" ry="24" fill="#3b2f45" stroke="#8a76ad" stroke-width="2"/>
+      <ellipse cx="65" cy="106" rx="13" ry="15" fill="#efe3f7"/>
+      <ellipse cx="52" cy="124" rx="9" ry="6" fill="#efe3f7" stroke="#8a76ad" stroke-width="1.5"/>
+      <ellipse cx="78" cy="124" rx="9" ry="6" fill="#efe3f7" stroke="#8a76ad" stroke-width="1.5"/>
+      <circle cx="65" cy="60" r="31" fill="#3b2f45" stroke="#8a76ad" stroke-width="2"/>
+      <path d="M40 46 A28 28 0 0 1 58 31" stroke="#5f5070" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M40 40 C24 42 20 72 30 84 C38 88 44 74 46 56Z" fill="#241b2e" stroke="#8a76ad" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M90 40 C106 42 110 72 100 84 C92 88 86 74 84 56Z" fill="#241b2e" stroke="#8a76ad" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="53" cy="45" r="3.2" fill="#c9a3ff"/><circle cx="77" cy="45" r="3.2" fill="#c9a3ff"/>
+      <circle cx="53" cy="57" r="6.5" fill="#1a1022"/><circle cx="77" cy="57" r="6.5" fill="#1a1022"/>
+      <circle cx="51" cy="55" r="2.3" fill="#fff"/><circle cx="75" cy="55" r="2.3" fill="#fff"/>
+      <circle cx="55.5" cy="59.5" r="1" fill="#fff"/><circle cx="79.5" cy="59.5" r="1" fill="#fff"/>
+      <ellipse cx="65" cy="75" rx="17" ry="12.5" fill="#efe3f7"/>
+      <ellipse cx="65" cy="69" rx="6.5" ry="4.8" fill="#1a1022"/><ellipse cx="63" cy="67.5" rx="2" ry="1.2" fill="#fff" opacity=".7"/>
+      <path d="M61.5 79.5 Q65 90 68.5 79.5Z" fill="#ff8fc8"/>
+      <path d="M58 77 Q65 83 72 77" stroke="#1a1022" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="44" cy="71" r="5" fill="#ff8fc8" opacity=".45"/><circle cx="86" cy="71" r="5" fill="#ff8fc8" opacity=".45"/>
+      <path d="M40 88 Q65 99 90 88" stroke="#6a2fb5" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="48" cy="93" r="1.6" fill="#f3eaff"/><circle cx="82" cy="93" r="1.6" fill="#f3eaff"/>
+      <path d="M64 95 A6 6 0 1 0 70 104 A5 5 0 1 1 64 95Z" fill="#fff1c9"/>
+    </symbol>
+    <!-- Kätzchen, das über eine Kante schaut -->
+    <symbol id="peek" viewBox="0 0 120 70">
+      <g transform="translate(0 -12)">
+        <path d="M26 46 L28 6 L56 30Z" fill="#2a1f3a" stroke="#7a62a3" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M94 46 L92 6 L64 30Z" fill="#2a1f3a" stroke="#7a62a3" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M32 38 L33 16 L48 30Z" fill="#ff8fc8" opacity=".75"/><path d="M88 38 L87 16 L72 30Z" fill="#ff8fc8" opacity=".75"/>
+        <ellipse cx="60" cy="58" rx="38" ry="32" fill="#2a1f3a" stroke="#7a62a3" stroke-width="2"/>
+        <ellipse cx="45" cy="60" rx="10" ry="11" fill="#d9b8ff" stroke="#120b19" stroke-width="2"/>
+        <ellipse cx="75" cy="60" rx="10" ry="11" fill="#d9b8ff" stroke="#120b19" stroke-width="2"/>
+        <ellipse cx="46" cy="61" rx="5.5" ry="8.5" fill="#1a1022"/><ellipse cx="74" cy="61" rx="5.5" ry="8.5" fill="#1a1022"/>
+        <circle cx="42" cy="55" r="3.2" fill="#fff"/><circle cx="72" cy="55" r="3.2" fill="#fff"/>
+        <circle cx="33" cy="73" r="5" fill="#ff8fc8" opacity=".45"/><circle cx="87" cy="73" r="5" fill="#ff8fc8" opacity=".45"/>
+        <path d="M56 70 Q60 67 64 70 L60 74.5Z" fill="#ff8fc8"/>
+        <g transform="translate(84 22) rotate(18)"><path d="M0 0 L-11 -7 L-11 7Z M0 0 L11 -7 L11 7Z" fill="#b8337a"/><circle r="3.5" fill="#ff8fc8"/></g>
+      </g>
+      <ellipse cx="34" cy="63" rx="12" ry="7" fill="#2e2340" stroke="#7a62a3" stroke-width="1.5"/>
+      <ellipse cx="86" cy="63" rx="12" ry="7" fill="#2e2340" stroke="#7a62a3" stroke-width="1.5"/>
+      <path d="M30 60 V66 M38 60 V66 M82 60 V66 M90 60 V66" stroke="#7a62a3" stroke-width="1.2"/>
+    </symbol>
+    <!-- schlafendes Kätzchen -->
+    <symbol id="nap" viewBox="0 0 160 90">
+      <path d="M30 74 C14 84 40 88 90 84" fill="none" stroke="#7a62a3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M30 74 C14 84 40 88 90 84" fill="none" stroke="#2a1f3a" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="88" cy="60" rx="54" ry="26" fill="#231a30" stroke="#7a62a3" stroke-width="2"/>
+      <path d="M32 46 L30 20 L50 34Z M62 40 L74 18 L76 42Z" fill="#2a1f3a" stroke="#7a62a3" stroke-width="2" stroke-linejoin="round"/>
+      <ellipse cx="52" cy="56" rx="26" ry="22" fill="#2a1f3a" stroke="#7a62a3" stroke-width="2"/>
+      <path d="M38 58 Q43 63 48 58 M56 58 Q61 63 66 58" stroke="#d9b8ff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <circle cx="36" cy="66" r="4" fill="#ff8fc8" opacity=".45"/><circle cx="68" cy="66" r="4" fill="#ff8fc8" opacity=".45"/>
+      <path d="M49 66 Q52 64 55 66 L52 69Z" fill="#ff8fc8"/>
+      <text x="96" y="22" font-family="Georgia,serif" font-size="18" fill="#c9a3ff">z</text>
+      <text x="112" y="12" font-family="Georgia,serif" font-size="13" fill="#c9a3ff">z</text>
+    </symbol>
+  </defs>
+</svg>
+
 <header class="top">
-  <a class="logo" href="#start" id="logo">Dexoux</a>
+  <a class="logo" href="#start"><svg class="logo-bat" viewBox="0 0 110 40" aria-hidden="true"><use href="#bat"/></svg><span id="logo">Dexoux</span></a>
   <nav class="scroll">
     <a href="#galerie">Galerie</a>
     <a href="#shop">Shop</a>
@@ -118,7 +223,7 @@
 <section class="band" id="galerie">
   <div class="wrap">
     <div class="head">
-      <h2>Galerie</h2>
+      <div class="title"><h2>Galerie</h2><svg class="pet" viewBox="0 0 120 130" role="img" aria-label="Schwarzes Kätzchen mit Schleife"><use href="#kitty"/></svg></div>
       <div class="chips" id="filter" role="group" aria-label="Nach Kategorie filtern"></div>
     </div>
     <p class="note" id="g-note" hidden>Beispielbilder – im Verwaltungsbereich durch eigene Werke ersetzen.</p>
@@ -126,10 +231,10 @@
   </div>
 </section>
 
-<section class="band tint-blue" id="shop">
+<section class="band tint-blue lace" id="shop">
   <div class="wrap">
     <div class="head">
-      <h2>Shop</h2>
+      <div class="title"><h2>Shop</h2><svg class="pet pup" viewBox="0 0 130 130" role="img" aria-label="Kleiner Hund mit Fledermausflügeln"><use href="#pup"/></svg></div>
       <p class="sub">Jedes Stück ist ein Einzelstück. Gefällt dir etwas? Schick mir eine Anfrage – Zahlung und Versand klären wir dann direkt.</p>
     </div>
     <p class="note" id="s-note" hidden>Beispielprodukte und -preise – im Verwaltungsbereich durch eigene ersetzen.</p>
@@ -137,9 +242,29 @@
   </div>
 </section>
 
-<section class="band tint-rose" id="ueber">
+<section class="band tint-rose lace" id="ueber">
   <div class="wrap about">
-    <div class="about-pic" id="u-pic"></div>
+    <div class="about-art">
+      <div class="about-pic" id="u-pic" hidden></div>
+      <svg class="scene" id="u-scene" viewBox="0 0 400 420" role="img" aria-label="Schwarzes Kätzchen und kleiner Hund mit Fledermausflügeln auf einem Kissen vor einem gotischen Fenster bei Nacht">
+        <defs><linearGradient id="nightG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1147"/><stop offset="1" stop-color="#6b3aa8"/></linearGradient></defs>
+        <g filter="url(#wash)"><circle cx="200" cy="210" r="175" fill="#c48ae8" opacity=".28"/><circle cx="318" cy="318" r="66" fill="#ff8fc8" opacity=".28"/></g>
+        <path d="M70 372 V175 C70 105 140 55 200 25 C260 55 330 105 330 175 V372Z" fill="#3a2350"/>
+        <path d="M88 372 V180 C88 118 150 76 200 50 C250 76 312 118 312 180 V372Z" fill="url(#nightG)"/>
+        <path d="M250 96 A26 26 0 1 0 270 142 A21 21 0 1 1 250 96Z" fill="#fff1c9"/>
+        <g fill="#ff9fd0"><use href="#sparkle" x="116" y="150" width="14" height="14"/><use href="#sparkle" x="168" y="104" width="10" height="10"/><use href="#sparkle" x="280" y="196" width="12" height="12"/><use href="#sparkle" x="132" y="262" width="9" height="9"/></g>
+        <g fill="#e9dcff"><circle cx="226" cy="168" r="1.6"/><circle cx="110" cy="210" r="1.3"/><circle cx="292" cy="290" r="1.4"/><circle cx="240" cy="250" r="1.2"/></g>
+        <path d="M200 50 V372 M88 232 H312" stroke="#3a2350" stroke-width="8"/>
+        <use href="#bat" x="214" y="196" width="66" height="24" fill="#1c0b30"/>
+        <rect x="56" y="364" width="288" height="16" rx="5" fill="#4a2f66"/>
+        <ellipse cx="200" cy="398" rx="152" ry="22" fill="#6a2fb5"/>
+        <ellipse cx="200" cy="390" rx="146" ry="18" fill="#9b5fd6"/>
+        <path d="M62 396 l-10 14 M338 396 l10 14" stroke="#ff8fc8" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="50" cy="412" r="5" fill="#ff8fc8"/><circle cx="350" cy="412" r="5" fill="#ff8fc8"/>
+        <use href="#kitty" x="86" y="262" width="120" height="130"/>
+        <use href="#pup" x="188" y="262" width="130" height="130"/>
+      </svg>
+    </div>
     <div>
       <h2>Über mich</h2>
       <div class="about-text" id="u-text"></div>
@@ -147,8 +272,14 @@
   </div>
 </section>
 
-<section class="band deep" id="kontakt">
+<section class="band deep lace stars" id="kontakt">
   <div class="wrap">
+    <svg class="night" viewBox="0 0 300 190" aria-hidden="true">
+      <path d="M232 14 A36 36 0 1 0 262 78 A29 29 0 1 1 232 14Z" fill="#fff1c9"/>
+      <use href="#bat" x="34" y="54" width="80" height="30" fill="#140724"/>
+      <use href="#bat" x="150" y="120" width="52" height="20" fill="#140724"/>
+      <g fill="#ff9fd0"><use href="#sparkle" x="186" y="30" width="14" height="14"/><use href="#sparkle" x="120" y="16" width="9" height="9"/><use href="#sparkle" x="268" y="120" width="11" height="11"/></g>
+    </svg>
     <h2>Kontakt</h2>
     <p class="sub">Fragen, Auftragsarbeiten oder ein Stück reservieren – schreib mir.</p>
     <div class="contact" id="k-list"></div>
@@ -157,6 +288,7 @@
 </main>
 
 <footer class="band deep foot">
+  <div class="paws" aria-hidden="true"><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg></div>
   <div class="wrap foot-row">
     <span id="f-copy">© Dexoux</span>
     <a href="admin/">Verwaltung</a>
@@ -176,6 +308,7 @@
 </dialog>
 
 <dialog id="ask" aria-label="Anfrage senden">
+  <svg class="peek" viewBox="0 0 120 70" aria-hidden="true"><use href="#peek"/></svg>
   <button class="x" id="ask-x" aria-label="Schliessen">×</button>
   <h3 id="ask-t">Anfrage</h3>
   <p class="sub">Schick diese Nachricht per E-Mail oder Instagram – du kannst sie vorher anpassen.</p>
